@@ -1,40 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barbería — Barbershop LC</title>
 
   <!-- ═══════════════════════════════════════════════
        FUENTES GOOGLE
        Cambia "Playfair Display" o "Josefin Sans" si deseas otra tipografía
   ═══════════════════════════════════════════════ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet" />
 
   <style>
     /* ════════════════════════════════════════════
        PALETA DE COLORES — edita aquí todos los colores
     ════════════════════════════════════════════ */
     :root {
-      --negro-puro:    #0a0a0a;   /* fondo principal */
-      --negro-medio:  #111111;   /* tarjetas / secciones alternas */
-      --negro-suave:  #1c1c1c;   /* bordes suaves, inputs */
-      --dorado-vivo:  #c9a84c;   /* acento principal dorado */
-      --dorado-claro: #e8c97a;   /* hover / highlights */
-      --dorado-oscuro:#8c6d28;   /* sombras doradas */
-      --crema:        #f5f0e8;   /* texto principal sobre oscuro */
-      --gris-medio:   #888880;   /* texto secundario */
-      --gris-suave:   #3a3a38;   /* separadores */
+      --negro-puro: #0a0a0a;
+      /* fondo principal */
+      --negro-medio: #111111;
+      /* tarjetas / secciones alternas */
+      --negro-suave: #1c1c1c;
+      /* bordes suaves, inputs */
+      --dorado-vivo: #c9a84c;
+      /* acento principal dorado */
+      --dorado-claro: #e8c97a;
+      /* hover / highlights */
+      --dorado-oscuro: #8c6d28;
+      /* sombras doradas */
+      --crema: #f5f0e8;
+      /* texto principal sobre oscuro */
+      --gris-medio: #888880;
+      /* texto secundario */
+      --gris-suave: #3a3a38;
+      /* separadores */
     }
 
     /* ════════════════════════════════════════════
        RESET Y BASE
     ════════════════════════════════════════════ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Josefin Sans', sans-serif;
@@ -46,9 +66,12 @@
     /* Textura de ruido sutil en el fondo */
     body::before {
       content: '';
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: .4;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
     }
 
     /* ════════════════════════════════════════════
@@ -56,10 +79,16 @@
        — cambia el nombre de la barbería en el HTML —
     ════════════════════════════════════════════ */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 1.1rem 1.5rem;
-      background: rgba(10,10,10,.88);
+      background: rgba(10, 10, 10, .88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--gris-suave);
     }
@@ -79,14 +108,25 @@
 
     @media (min-width: 480px) {
       .nav-cta {
-        display: inline-flex; align-items: center; gap: .5rem;
-        background: var(--dorado-vivo); color: var(--negro-puro);
-        font-family: 'Josefin Sans', sans-serif; font-weight: 600;
-        font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
-        text-decoration: none; padding: .55rem 1.1rem; border-radius: 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        background: var(--dorado-vivo);
+        color: var(--negro-puro);
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 600;
+        font-size: .78rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: .55rem 1.1rem;
+        border-radius: 2px;
         transition: background .25s;
       }
-      .nav-cta:hover { background: var(--dorado-claro); }
+
+      .nav-cta:hover {
+        background: var(--dorado-claro);
+      }
     }
 
     /* ════════════════════════════════════════════
@@ -95,63 +135,103 @@
        — Cambia el titular, subtítulo y descripción en el HTML —
     ════════════════════════════════════════════ */
     #hero {
-      position: relative; min-height: 100svh;
-      display: flex; flex-direction: column;
-      justify-content: flex-end; padding: 2rem 1.5rem 3rem;
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem 1.5rem 3rem;
       background:
-        linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.3) 100%),
+        linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, .6) 50%, rgba(10, 10, 10, .3) 100%),
         /* ── PON AQUÍ LA URL DE TU FOTO DE PORTADA ── */
         url('hero.png') center/cover no-repeat;
     }
 
     .hero-eyebrow {
-      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
-      color: var(--dorado-vivo); margin-bottom: .8rem;
+      font-size: .72rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--dorado-vivo);
+      margin-bottom: .8rem;
     }
 
     .hero-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.4rem, 9vw, 5.5rem);
-      line-height: 1.05; color: var(--crema);
+      line-height: 1.05;
+      color: var(--crema);
       margin-bottom: 1rem;
     }
 
     .hero-title em {
-      font-style: italic; color: var(--dorado-vivo);
+      font-style: italic;
+      color: var(--dorado-vivo);
     }
 
     .hero-desc {
-      font-size: .9rem; line-height: 1.7; color: var(--gris-medio);
-      max-width: 36ch; margin-bottom: 2rem;
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--gris-medio);
+      max-width: 36ch;
+      margin-bottom: 2rem;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem;
+    }
 
     /* Botón primario dorado */
     .btn-primary {
-      display: inline-flex; align-items: center; gap: .6rem;
-      background: var(--dorado-vivo); color: var(--negro-puro);
-      font-family: 'Josefin Sans', sans-serif; font-weight: 700;
-      font-size: .82rem; letter-spacing: .14em; text-transform: uppercase;
-      text-decoration: none; padding: .85rem 1.6rem; border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--dorado-vivo);
+      color: var(--negro-puro);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .85rem 1.6rem;
+      border-radius: 2px;
       transition: background .25s, transform .2s;
     }
-    .btn-primary:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+    .btn-primary:hover {
+      background: var(--dorado-claro);
+      transform: translateY(-2px);
+    }
 
     /* Botón secundario contorno */
     .btn-outline {
-      display: inline-flex; align-items: center; gap: .6rem;
-      border: 1px solid var(--dorado-oscuro); color: var(--dorado-vivo);
-      font-family: 'Josefin Sans', sans-serif; font-weight: 600;
-      font-size: .82rem; letter-spacing: .14em; text-transform: uppercase;
-      text-decoration: none; padding: .85rem 1.6rem; border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      border: 1px solid var(--dorado-oscuro);
+      color: var(--dorado-vivo);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600;
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .85rem 1.6rem;
+      border-radius: 2px;
       transition: border-color .25s, color .25s;
     }
-    .btn-outline:hover { border-color: var(--dorado-vivo); color: var(--dorado-claro); }
+
+    .btn-outline:hover {
+      border-color: var(--dorado-vivo);
+      color: var(--dorado-claro);
+    }
 
     /* Línea decorativa dorada */
     .gold-line {
-      width: 48px; height: 2px;
+      width: 48px;
+      height: 2px;
       background: linear-gradient(90deg, var(--dorado-vivo), transparent);
       margin-bottom: 1.2rem;
     }
@@ -162,79 +242,129 @@
        — Cambia la foto del barbero en el <img> —
     ════════════════════════════════════════════ */
     #barbero {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 5rem 1.5rem 4rem;
       background: var(--negro-medio);
       border-top: 1px solid var(--gris-suave);
     }
 
     .section-label {
-      font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
-      color: var(--dorado-vivo); margin-bottom: .6rem;
+      font-size: .68rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--dorado-vivo);
+      margin-bottom: .6rem;
     }
 
     .section-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.7rem, 6vw, 3rem);
-      color: var(--crema); line-height: 1.15; margin-bottom: 1.8rem;
+      color: var(--crema);
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
     }
 
     .barbero-card {
-      display: flex; flex-direction: column; gap: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
 
     /* Foto del barbero */
     .barbero-img-wrap {
-      position: relative; width: 100%; max-width: 320px;
-      aspect-ratio: 3/4; overflow: hidden; border-radius: 2px;
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: 2px;
       border: 1px solid var(--gris-suave);
     }
+
     /* Marco dorado decorativo */
     .barbero-img-wrap::after {
       content: '';
-      position: absolute; inset: 10px; border: 1px solid var(--dorado-oscuro);
-      border-radius: 2px; pointer-events: none;
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--dorado-oscuro);
+      border-radius: 2px;
+      pointer-events: none;
     }
 
     .barbero-img-wrap img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       filter: grayscale(20%) contrast(1.05);
       transition: transform .5s ease;
     }
-    .barbero-img-wrap:hover img { transform: scale(1.03); }
+
+    .barbero-img-wrap:hover img {
+      transform: scale(1.03);
+    }
 
     /* Texto sobre el barbero */
     .barbero-info h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem; color: var(--crema); margin-bottom: .25rem;
+      font-size: 1.6rem;
+      color: var(--crema);
+      margin-bottom: .25rem;
     }
+
     /* ── PON AQUÍ EL CARGO / ESPECIALIDAD DEL BARBERO ── */
     .barbero-role {
-      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--dorado-vivo); margin-bottom: 1.2rem;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--dorado-vivo);
+      margin-bottom: 1.2rem;
     }
 
     .barbero-bio {
-      font-size: .92rem; line-height: 1.85; color: var(--gris-medio);
+      font-size: .92rem;
+      line-height: 1.85;
+      color: var(--gris-medio);
       margin-bottom: 1.5rem;
     }
 
     /* Estadísticas rápidas */
-    .stats-row { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
 
-    .stat { display: flex; flex-direction: column; }
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
     .stat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; color: var(--dorado-vivo); line-height: 1;
+      font-size: 2rem;
+      color: var(--dorado-vivo);
+      line-height: 1;
     }
+
     .stat-label {
-      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
-      color: var(--gris-medio); margin-top: .3rem;
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+      margin-top: .3rem;
     }
 
     @media (min-width: 680px) {
-      .barbero-card { flex-direction: row; align-items: flex-start; gap: 3rem; }
-      .barbero-img-wrap { flex-shrink: 0; }
+      .barbero-card {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+      }
+
+      .barbero-img-wrap {
+        flex-shrink: 0;
+      }
     }
 
     /* ════════════════════════════════════════════
@@ -242,7 +372,8 @@
        — Agrega, quita o edita las tarjetas de servicio en el HTML —
     ════════════════════════════════════════════ */
     #servicios {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 5rem 1.5rem 4rem;
     }
 
@@ -256,55 +387,79 @@
     }
 
     @media (min-width: 500px) {
-      .services-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
+
     @media (min-width: 900px) {
-      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .service-card {
       background: var(--negro-puro);
       padding: 2rem 1.5rem;
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
       transition: background .3s;
     }
-    .service-card:hover { background: var(--negro-suave); }
+
+    .service-card:hover {
+      background: var(--negro-suave);
+    }
 
     .service-icon {
-      font-size: 1.6rem; margin-bottom: 1rem;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
       /* Si quieres cambiar emojis por iconos SVG, hazlo aquí */
     }
 
     .service-name {
       font-family: 'Playfair Display', serif;
-      font-size: 1.05rem; color: var(--crema); margin-bottom: .5rem;
+      font-size: 1.05rem;
+      color: var(--crema);
+      margin-bottom: .5rem;
     }
 
     .service-desc {
-      font-size: .82rem; color: var(--gris-medio); line-height: 1.65;
+      font-size: .82rem;
+      color: var(--gris-medio);
+      line-height: 1.65;
       margin-bottom: 1rem;
     }
 
     .service-price {
-      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
       color: var(--dorado-vivo);
     }
 
     /* Línea de acento inferior en hover */
     .service-card::after {
       content: '';
-      position: absolute; bottom: 0; left: 0;
-      width: 0; height: 2px; background: var(--dorado-vivo);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--dorado-vivo);
       transition: width .35s;
     }
-    .service-card:hover::after { width: 100%; }
+
+    .service-card:hover::after {
+      width: 100%;
+    }
 
     /* ════════════════════════════════════════════
        SECCIÓN GALERÍA
        — Reemplaza las URLs de imagen en el HTML —
     ════════════════════════════════════════════ */
     #galeria {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 5rem 1.5rem 4rem;
       background: var(--negro-medio);
       border-top: 1px solid var(--gris-suave);
@@ -313,24 +468,35 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px; margin-top: 2.5rem;
+      gap: 6px;
+      margin-top: 2.5rem;
     }
 
     @media (min-width: 600px) {
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .gallery-item {
-      aspect-ratio: 1; overflow: hidden; position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
       background: var(--negro-suave);
     }
 
     .gallery-item img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       filter: grayscale(30%);
       transition: transform .45s ease, filter .45s;
     }
-    .gallery-item:hover img { transform: scale(1.08); filter: grayscale(0%); }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: grayscale(0%);
+    }
 
     /* ════════════════════════════════════════════
        SECCIÓN CITA — WHATSAPP
@@ -339,59 +505,98 @@
        — Cambia también el horario y la dirección abajo            —
     ════════════════════════════════════════════ */
     #cita {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 5rem 1.5rem 5rem;
       text-align: center;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 168, 76, .08) 0%, transparent 70%),
         var(--negro-puro);
       border-top: 1px solid var(--gris-suave);
     }
 
-    #cita .section-label { text-align: center; }
-    #cita .section-title { text-align: center; max-width: 18ch; margin: 0 auto 1rem; }
+    #cita .section-label {
+      text-align: center;
+    }
+
+    #cita .section-title {
+      text-align: center;
+      max-width: 18ch;
+      margin: 0 auto 1rem;
+    }
 
     .cita-desc {
-      font-size: .9rem; color: var(--gris-medio); line-height: 1.75;
-      max-width: 42ch; margin: 0 auto 2.2rem;
+      font-size: .9rem;
+      color: var(--gris-medio);
+      line-height: 1.75;
+      max-width: 42ch;
+      margin: 0 auto 2.2rem;
     }
 
     /* Botón WhatsApp verde oficial */
     .btn-whatsapp {
-      display: inline-flex; align-items: center; gap: .75rem;
-      background: #25D366; color: #fff;
-      font-family: 'Josefin Sans', sans-serif; font-weight: 700;
-      font-size: .88rem; letter-spacing: .12em; text-transform: uppercase;
-      text-decoration: none; padding: 1rem 2rem; border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 2px;
       transition: background .25s, transform .2s;
-      box-shadow: 0 4px 24px rgba(37,211,102,.2);
+      box-shadow: 0 4px 24px rgba(37, 211, 102, .2);
     }
-    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+    }
 
     .whatsapp-icon {
-      width: 20px; height: 20px; fill: currentColor;
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
     }
 
     /* Info de contacto debajo del botón */
     .cita-meta {
       margin-top: 2.5rem;
-      display: flex; flex-direction: column; gap: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
       align-items: center;
     }
 
     @media (min-width: 500px) {
-      .cita-meta { flex-direction: row; justify-content: center; gap: 3rem; }
+      .cita-meta {
+        flex-direction: row;
+        justify-content: center;
+        gap: 3rem;
+      }
     }
 
     .cita-meta-item {
-      display: flex; flex-direction: column; align-items: center; gap: .3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
     }
+
     .cita-meta-label {
-      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
       color: var(--dorado-oscuro);
     }
+
     .cita-meta-value {
-      font-size: .9rem; color: var(--crema);
+      font-size: .9rem;
+      color: var(--crema);
     }
 
     /* ════════════════════════════════════════════
@@ -399,31 +604,48 @@
        — Edita redes sociales y créditos aquí —
     ════════════════════════════════════════════ */
     footer {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 2.5rem 1.5rem;
       border-top: 1px solid var(--gris-suave);
-      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
       text-align: center;
     }
 
     .footer-logo {
       font-family: 'Playfair Display', serif;
-      font-size: 1.1rem; color: var(--dorado-vivo); letter-spacing: .06em;
+      font-size: 1.1rem;
+      color: var(--dorado-vivo);
+      letter-spacing: .06em;
     }
 
     .footer-links {
-      display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .footer-links a {
-      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--gris-medio); text-decoration: none;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+      text-decoration: none;
       transition: color .2s;
     }
-    .footer-links a:hover { color: var(--dorado-vivo); }
+
+    .footer-links a:hover {
+      color: var(--dorado-vivo);
+    }
 
     .footer-copy {
-      font-size: .68rem; color: var(--gris-suave); letter-spacing: .08em;
+      font-size: .68rem;
+      color: var(--gris-suave);
+      letter-spacing: .08em;
     }
 
     /* ════════════════════════════════════════════
@@ -436,8 +658,11 @@
       max-width: 480px;
       margin: 0 auto 1.8rem;
     }
+
     @media (min-width: 500px) {
-      .srv-grid { grid-template-columns: repeat(3, 1fr); }
+      .srv-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .srv-btn {
@@ -445,20 +670,25 @@
       border: 1px solid var(--gris-suave);
       color: var(--crema);
       font-family: 'Josefin Sans', sans-serif;
-      font-size: .78rem; letter-spacing: .08em;
+      font-size: .78rem;
+      letter-spacing: .08em;
       padding: .75rem .6rem;
-      border-radius: 2px; cursor: pointer;
+      border-radius: 2px;
+      cursor: pointer;
       transition: border-color .2s, background .2s, color .2s, transform .15s;
-      text-align: center; line-height: 1.4;
+      text-align: center;
+      line-height: 1.4;
     }
+
     .srv-btn:hover {
       border-color: var(--dorado-oscuro);
-      background: rgba(201,168,76,.07);
+      background: rgba(201, 168, 76, .07);
       transform: translateY(-2px);
     }
+
     .srv-btn--active {
       border-color: var(--dorado-vivo) !important;
-      background: rgba(201,168,76,.15) !important;
+      background: rgba(201, 168, 76, .15) !important;
       color: var(--dorado-claro) !important;
     }
 
@@ -473,35 +703,58 @@
     /* Preview del mensaje */
     .wa-preview {
       margin-top: 1rem;
-      font-size: .78rem; color: var(--gris-medio);
-      font-style: italic; line-height: 1.6;
-      max-width: 44ch; margin-left: auto; margin-right: auto;
+      font-size: .78rem;
+      color: var(--gris-medio);
+      font-style: italic;
+      line-height: 1.6;
+      max-width: 44ch;
+      margin-left: auto;
+      margin-right: auto;
       padding: .7rem 1rem;
       border-left: 2px solid var(--dorado-oscuro);
-      background: rgba(201,168,76,.05);
+      background: rgba(201, 168, 76, .05);
       border-radius: 0 2px 2px 0;
       text-align: left;
     }
 
     /* Animación shake si intenta abrir sin elegir */
     @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      25%      { transform: translateX(-5px); }
-      75%      { transform: translateX(5px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
     }
 
     /* ════════════════════════════════════════════
        SEPARADOR DORADO DECORATIVO (reutilizable)
     ════════════════════════════════════════════ */
     .ornament {
-      display: flex; align-items: center; gap: .8rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
       margin-bottom: 1.5rem;
     }
+
     .ornament-line {
-      flex: 1; max-width: 48px; height: 1px; background: var(--dorado-oscuro);
+      flex: 1;
+      max-width: 48px;
+      height: 1px;
+      background: var(--dorado-oscuro);
     }
+
     .ornament-diamond {
-      width: 6px; height: 6px; background: var(--dorado-vivo);
+      width: 6px;
+      height: 6px;
+      background: var(--dorado-vivo);
       transform: rotate(45deg);
     }
 
@@ -510,19 +763,41 @@
        BADGE DE CALIFICACIÓN GOOGLE
     ════════════════════════════════════════════ */
     .rating-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: rgba(201,168,76,.1); border: 1px solid var(--dorado-oscuro);
-      padding: .4rem .9rem; border-radius: 2px; margin-bottom: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(201, 168, 76, .1);
+      border: 1px solid var(--dorado-oscuro);
+      padding: .4rem .9rem;
+      border-radius: 2px;
+      margin-bottom: 1.4rem;
     }
-    .rating-stars { color: var(--dorado-vivo); font-size: 1rem; letter-spacing: .05em; }
-    .rating-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--crema); }
-    .rating-label { font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gris-medio); }
+
+    .rating-stars {
+      color: var(--dorado-vivo);
+      font-size: 1rem;
+      letter-spacing: .05em;
+    }
+
+    .rating-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--crema);
+    }
+
+    .rating-label {
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+    }
 
     /* ════════════════════════════════════════════
        SECCIÓN MAPA
     ════════════════════════════════════════════ */
     #mapa {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       padding: 5rem 1.5rem 4rem;
       background: var(--negro-puro);
       border-top: 1px solid var(--gris-suave);
@@ -537,61 +812,107 @@
     }
 
     .mapa-wrap iframe {
-      width: 100%; height: 320px; border: none; display: block;
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
       filter: grayscale(80%) contrast(1.1);
       transition: filter .4s;
     }
-    .mapa-wrap:hover iframe { filter: grayscale(20%) contrast(1.05); }
+
+    .mapa-wrap:hover iframe {
+      filter: grayscale(20%) contrast(1.05);
+    }
 
     .mapa-info {
       margin-top: 1.2rem;
-      display: flex; flex-direction: column; gap: .5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
     }
+
     .mapa-dir {
-      font-size: .85rem; color: var(--gris-medio); line-height: 1.6;
+      font-size: .85rem;
+      color: var(--gris-medio);
+      line-height: 1.6;
     }
-    .mapa-dir strong { color: var(--dorado-vivo); }
+
+    .mapa-dir strong {
+      color: var(--dorado-vivo);
+    }
 
     /* Horario grid */
     .horario-grid {
       margin-top: 1.5rem;
-      display: grid; grid-template-columns: 1fr 1fr;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: .5rem 1.5rem;
     }
+
     @media (min-width: 500px) {
-      .horario-grid { grid-template-columns: repeat(3, 1fr); }
+      .horario-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
-    .horario-item { display: flex; flex-direction: column; }
+
+    .horario-item {
+      display: flex;
+      flex-direction: column;
+    }
+
     .horario-dia {
-      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
       color: var(--dorado-oscuro);
     }
-    .horario-hora { font-size: .82rem; color: var(--crema); }
+
+    .horario-hora {
+      font-size: .82rem;
+      color: var(--crema);
+    }
 
     /* ════════════════════════════════════════════
        ANIMACIÓN DE ENTRADA
     ════════════════════════════════════════════ */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .hero-eyebrow { animation: fadeUp .7s .1s both; }
-    .hero-title   { animation: fadeUp .7s .3s both; }
-    .hero-desc    { animation: fadeUp .7s .5s both; }
-    .hero-actions { animation: fadeUp .7s .7s both; }
+    .hero-eyebrow {
+      animation: fadeUp .7s .1s both;
+    }
+
+    .hero-title {
+      animation: fadeUp .7s .3s both;
+    }
+
+    .hero-desc {
+      animation: fadeUp .7s .5s both;
+    }
+
+    .hero-actions {
+      animation: fadeUp .7s .7s both;
+    }
   </style>
 </head>
+
 <body>
 
   <nav>
     <a href="#" class="nav-logo">
-  <img src="logo.png" alt="Barbershop LC" style="height:36px; width:auto; vertical-align:middle; margin-right:8px;">
-  Barbershop LC
-</a>
-    <!-- Número WhatsApp: cambia 526131400869 por el real -->
-    <a href="https://wa.me/526131400869?text=Hola,%20quiero%20agendar%20una%20cita"
-       class="nav-cta" target="_blank" rel="noopener">
+      <img src="logo.png" alt="Barbershop LC" style="height:36px; width:auto; vertical-align:middle; margin-right:8px;">
+      Barbershop LC
+    </a>
+    <a href="#cita" class="nav-cta">
       📅 Agendar
     </a>
   </nav>
@@ -606,7 +927,7 @@
     <p class="hero-eyebrow">Barbería de autor · Desde 2020</p>
 
     <h1 class="hero-title">
-      El corte<br/>que te<br/><em>define.</em>
+      El corte<br />que te<br /><em>define.</em>
     </h1>
 
     <p class="hero-desc">
@@ -615,9 +936,11 @@
     </p>
 
     <div class="hero-actions">
-      <a href="https://wa.me/526131400869?text=Hola,%20quiero%20agendar%20una%20cita"
-         class="btn-primary" target="_blank" rel="noopener">
-        <svg class="whatsapp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <a href="#cita" class="btn-primary">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
         Agendar cita
       </a>
       <a href="#servicios" class="btn-outline">Ver servicios</a>
@@ -637,13 +960,12 @@
       <span class="ornament-diamond"></span>
       <span class="ornament-line"></span>
     </div>
-  
+
     <div class="barbero-card">
 
       <!-- FOTO DEL BARBERO — cambia el src por la foto real -->
       <div class="barbero-img-wrap">
-        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"
-             alt="Foto" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Foto" loading="lazy" />
       </div>
 
       <div class="barbero-info">
@@ -659,10 +981,12 @@
 
         <!-- BIO — 2 o 3 párrafos cortos -->
         <p class="barbero-bio">
-          Una breve historia de la trayectoria: de dónde viene, cuántos años lleva en el oficio, qué lo apasiona del barbering.
+          Una breve historia de la trayectoria: de dónde viene, cuántos años lleva en el oficio, qué lo apasiona del
+          barbering.
         </p>
         <p class="barbero-bio">
-          Especificación: cursos, certificaciones, estilos en los que se especializa o la filosofía que tiene con sus clientes.
+          Especificación: cursos, certificaciones, estilos en los que se especializa o la filosofía que tiene con sus
+          clientes.
         </p>
 
         <!-- ESTADÍSTICAS RÁPIDAS — edita los números -->
@@ -766,27 +1090,33 @@
     <div class="gallery-grid">
       <!-- FOTO 1 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=70" alt="Trabajo 1" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=70" alt="Trabajo 1"
+          loading="lazy" />
       </div>
       <!-- FOTO 2 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=70" alt="Trabajo 2" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=70" alt="Trabajo 2"
+          loading="lazy" />
       </div>
       <!-- FOTO 3 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1580618864194-0919dca17696?w=400&q=70" alt="Trabajo 3" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1580618864194-0919dca17696?w=400&q=70" alt="Trabajo 3"
+          loading="lazy" />
       </div>
       <!-- FOTO 4 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d1e5f9e?w=400&q=70" alt="Trabajo 4" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d1e5f9e?w=400&q=70" alt="Trabajo 4"
+          loading="lazy" />
       </div>
       <!-- FOTO 5 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=70" alt="Trabajo 5" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=70" alt="Trabajo 5"
+          loading="lazy" />
       </div>
       <!-- FOTO 6 -->
       <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=70" alt="Trabajo 6" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=70" alt="Trabajo 6"
+          loading="lazy" />
       </div>
     </div>
   </section>
@@ -809,8 +1139,7 @@
     <div class="mapa-wrap">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3628.4!2d-110.3221157!3d24.1190361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86d3d38737420bc7%3A0x696c4db81a6aac4a!2sBARBERSHOP%20LC!5e0!3m2!1ses!2smx!4v1700000000000"
-        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        title="Ubicación Barbershop LC">
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Barbershop LC">
       </iframe>
     </div>
 
@@ -882,8 +1211,12 @@
     </div>
 
     <!-- Botón WhatsApp — se activa al elegir servicio -->
-    <a id="wa-btn" href="#" class="btn-whatsapp btn-whatsapp--disabled" onclick="return openWA(event)" target="_blank" rel="noopener">
-      <svg class="whatsapp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <a id="wa-btn" href="#" class="btn-whatsapp btn-whatsapp--disabled" onclick="return openWA(event)" target="_blank"
+      rel="noopener">
+      <svg class="whatsapp-icon" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+      </svg>
       <span id="wa-label">Primero elige un servicio ↑</span>
     </a>
 
@@ -951,11 +1284,11 @@
       <div class="cita-meta-item">
         <span class="cita-meta-label">WhatsApp</span>
         <span class="cita-meta-value">+52 613 140 0869</span>
-            <div class="cita-meta-item">
-        <span class="cita-meta-label">Correo</span>
-        <span class="cita-meta-value">luceroerick81@gmail.com</span>
+        <div class="cita-meta-item">
+          <span class="cita-meta-label">Correo</span>
+          <span class="cita-meta-value">luceroerick81@gmail.com</span>
+        </div>
       </div>
-    </div>
   </section>
 
 
@@ -980,4 +1313,5 @@
   </footer>
 
 </body>
+
 </html>
